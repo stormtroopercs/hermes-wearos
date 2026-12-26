@@ -125,10 +125,15 @@
         <service
             android:name=".tile.AskHermesTileService"            android:exported="true"
             android:label="@string/tile_label"
+            android:icon="@drawable/ic_hermes_orb"
             android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
             <intent-filter>
                 <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
             </intent-filter>
+            <!-- Wear Services' Add Tile preview reads this drawable; without it the preview is black. -->
+            <meta-data
+                android:name="androidx.wear.tiles.PREVIEW"
+                android:resource="@drawable/ic_hermes_orb" />
         </service>
 
         <!-- M5: attention complication (SPEC §5 U4): "!" when a chat needs attention, else dot.

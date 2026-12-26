@@ -2,6 +2,7 @@ package dev.hermes.wearos.tile
 
 import android.content.Context
 import android.util.Log
+import androidx.wear.protolayout.ResourceBuilders
 import androidx.wear.tiles.LayoutElementBuilders
 import androidx.wear.tiles.RequestBuilders
 import androidx.wear.tiles.TileBuilders.Tile
@@ -47,6 +48,15 @@ class AskHermesTileService : TileService() {
             .build()
         return ready(tile)
     }
+
+    /**
+     * Wear OS 7 requests tile resources alongside the tile. The 1.4.1 default throws
+     * UnsupportedOperationException, which fails the whole request and leaves the renderer
+     * with no tile data (black tile, dead taps). This layout references no resources,
+     * so an empty set is the correct answer.
+     */
+    override fun onTileResourcesRequest(requestParams: RequestBuilders.ResourcesRequest) =
+        ready(ResourceBuilders.Resources.Builder().build())
 
     private fun buildLayout(context: Context): LayoutElementBuilders.LayoutElement {
         val openTalk = ActionBuilders.LaunchAction.Builder()
